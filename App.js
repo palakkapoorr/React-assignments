@@ -1,28 +1,42 @@
-import React from "react";
-import { Routes, Route, Link } from "react-router-dom";
-
-import Home from "./pages/Home";
-import About from "./pages/About";
-import Contact from "./pages/Contact";
-import NotFound from "./pages/NotFound";
+import React, { useState } from "react";
+import Product from "./components/Product";
 
 function App() {
+  const [products, setProducts] = useState([
+    { id: 1, name: "Laptop", price: 50000 },
+    { id: 2, name: "Mobile", price: 20000 }
+  ]);
+
+  const addProduct = () => {
+    const newProduct = {
+      id: Date.now(),
+      name: "New Product",
+      price: 1000
+    };
+    setProducts([...products, newProduct]);
+  };
+
+  const removeProduct = (id) => {
+    setProducts(products.filter((product) => product.id !== id));
+  };
+
   return (
-    <div>
-      <nav style={{ padding: "10px", background: "#eee" }}>
-        <Link to="/" style={{ marginRight: "10px" }}>Home</Link>
-        <Link to="/about" style={{ marginRight: "10px" }}>About</Link>
-        <Link to="/contact">Contact</Link>
-      </nav>
+    <div style={{ padding: "20px" }}>
+      <h1>Product List</h1>
 
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/contact" element={<Contact />} />
+      <button onClick={addProduct}>Add Product</button>
 
-        {/* 404 Page */}
-        <Route path="*" element={<NotFound />} />
-      </Routes>
+      {products.length === 0 ? (
+        <p>No products available</p>
+      ) : (
+        products.map((product) => (
+          <Product
+            key={product.id}
+            product={product}
+            onRemove={removeProduct}
+          />
+        ))
+      )}
     </div>
   );
 }
